@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:26:18.868094+00:00",
+  "title": "Design System: The Cove House Karachi",
+  "extensions": {
+    "colorMeta": {
+      "arabian-sea": {
+        "role": "primary",
+        "displayName": "Arabian Sea",
+        "canonical": "#0b5cad",
+        "tonalRamp": [
+          "#010b1d",
+          "#002458",
+          "#004388",
+          "#2066b4",
+          "#558bcf",
+          "#85b1e9",
+          "#b1d4ff",
+          "#dbf1ff"
+        ]
+      },
+      "arabian-sea-deep": {
+        "role": "primary",
+        "displayName": "Arabian Sea Deep",
+        "canonical": "color-mix(in oklch, var(--primary), black 18%)",
+        "tonalRamp": [
+          "#010b1d",
+          "#002458",
+          "#004388",
+          "#2066b4",
+          "#558bcf",
+          "#85b1e9",
+          "#b1d4ff",
+          "#dbf1ff"
+        ]
+      },
+      "arabian-sea-wash": {
+        "role": "primary",
+        "displayName": "Arabian Sea Wash",
+        "canonical": "#e7f0f9",
+        "tonalRamp": [
+          "#010b1d",
+          "#002458",
+          "#004388",
+          "#2066b4",
+          "#558bcf",
+          "#85b1e9",
+          "#b1d4ff",
+          "#dbf1ff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0e1b2c",
+        "tonalRamp": [
+          "#080b10",
+          "#1a2738",
+          "#3a4656",
+          "#5c6777",
+          "#808a98",
+          "#a6afbb",
+          "#cad2dc",
+          "#e9eff6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#080b10",
+          "#1a2738",
+          "#3a4656",
+          "#5c6777",
+          "#808a98",
+          "#a6afbb",
+          "#cad2dc",
+          "#e9eff6"
+        ]
+      },
+      "sea-mist": {
+        "role": "neutral",
+        "displayName": "Sea Mist",
+        "canonical": "#f1f4f8",
+        "tonalRamp": [
+          "#080b10",
+          "#1a2738",
+          "#3a4656",
+          "#5c6777",
+          "#808a98",
+          "#a6afbb",
+          "#cad2dc",
+          "#e9eff6"
+        ]
+      },
+      "slate-text": {
+        "role": "neutral",
+        "displayName": "Slate Text",
+        "canonical": "#4a5768",
+        "tonalRamp": [
+          "#080b0f",
+          "#1e2733",
+          "#3a4655",
+          "#5b6777",
+          "#7f8a98",
+          "#a6afbb",
+          "#cad2db",
+          "#eaeff5"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e1e6ed",
+        "tonalRamp": [
+          "#080b10",
+          "#1a2738",
+          "#3a4656",
+          "#5c6777",
+          "#808a98",
+          "#a6afbb",
+          "#cad2dc",
+          "#e9eff6"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#cbd4df",
+        "tonalRamp": [
+          "#080b10",
+          "#1a2738",
+          "#3a4656",
+          "#5c6777",
+          "#808a98",
+          "#a6afbb",
+          "#cad2dc",
+          "#e9eff6"
+        ]
+      },
+      "error-red": {
+        "role": "status",
+        "displayName": "Error Red",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "#1e0101",
+          "#550000",
+          "#860007",
+          "#ba201e",
+          "#d85c51",
+          "#f38d81",
+          "#ffb9ae",
+          "#ffe1da"
+        ]
+      },
+      "confirm-green": {
+        "role": "status",
+        "displayName": "Confirm Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#001003",
+          "#00320a",
+          "#005521",
+          "#117a39",
+          "#4e9d62",
+          "#81bf8e",
+          "#aee0b7",
+          "#dcf7e0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero tagline only, white over the photograph; 44px mobile (intended step), 60px sm, 72px md."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "PageHero titles; 36px mobile, 60px md."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; 30px mobile, 36px md."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Group headings inside a section (facilities groups)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Room card names and panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptive paragraphs in Slate Text, max about 65ch."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card descriptions, room facts, captions, footer links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, nav links, step labels; sentence case."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "From-price figures in PKR, proportional figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-lift",
+        "value": "0 18px 50px -12px rgb(0 0 0 / 0.45)",
+        "purpose": "Hero search bar only."
+      },
+      {
+        "name": "panel-whisper",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Bordered panels in the booking flow, room detail and policies."
+      },
+      {
+        "name": "navy-scrim",
+        "value": "linear-gradient(to top, rgb(8 18 32/0.85), rgb(8 18 32/0.35) 55%, rgb(8 18 32/0.15)), linear-gradient(to right, rgb(8 18 32/0.7), rgb(8 18 32/0.25) 55%, transparent 80%)",
+        "purpose": "Darkens the hero photo's bottom-left with ink-toned navy."
+      },
+      {
+        "name": "hero-text-shadow",
+        "value": "0 2px 24px rgb(0 0 0/0.35); subtitle 0 1px 12px rgb(0 0 0/0.5)",
+        "purpose": "Legibility of white hero text on the photo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "photo-zoom",
+        "value": "transform 500ms ease-out, scale 1.03",
+        "purpose": "Room card photo on hover; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX(2px)",
+        "purpose": "View room arrow on card hover; disabled under reduced motion."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Button active state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "buttonHeights": [
+      {
+        "name": "search",
+        "value": "48px"
+      },
+      {
+        "name": "cta",
+        "value": "44px"
+      },
+      {
+        "name": "header",
+        "value": "40px"
+      },
+      {
+        "name": "icon-stepper",
+        "value": "36px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Page and step CTAs at 44px; header Book now is the 40px variant.",
+      "html": "<button class=\"ds-btn-primary\">Book now</button>",
+      "css": ".ds-btn-primary{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border:1px solid transparent;border-radius:9999px;background:#0b5cad;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;outline:none}.ds-btn-primary:hover{background:#064584}.ds-btn-primary:focus-visible{border-color:#0b5cad;box-shadow:0 0 0 3px rgb(11 92 173/.5)}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions such as Back or Change.",
+      "html": "<button class=\"ds-btn-outline\">Back</button>",
+      "css": ".ds-btn-outline{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;display:inline-flex;align-items:center;height:44px;padding:0 24px;border:1px solid #e1e6ed;border-radius:9999px;background:#fff;color:#0e1b2c;font-size:14px;font-weight:600;cursor:pointer;outline:none;transition:background .15s}.ds-btn-outline:hover{background:#f1f4f8}.ds-btn-outline:focus-visible{border-color:#0b5cad;box-shadow:0 0 0 3px rgb(11 92 173/.5)}.ds-btn-outline:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Search Bar",
+      "kind": "custom",
+      "refersTo": "search-bar",
+      "description": "Hero search: dates, guests and the Check availability pill, lifted over the photo.",
+      "html": "<form class=\"ds-search\"><label class=\"ds-search-f\"><span>Dates</span><button type=\"button\" class=\"ds-field\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#4a5768\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>Select check-in and check-out</button></label><label class=\"ds-search-f\"><span>Guests and rooms</span><button type=\"button\" class=\"ds-field\">2 adults, 0 children, 1 room</button></label><button class=\"ds-search-go\">Check availability</button></form>",
+      "css": ".ds-search{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;display:grid;grid-template-columns:1.4fr 1.2fr auto;align-items:end;gap:16px;padding:20px;background:#fff;color:#0e1b2c;border-radius:21.6px;box-shadow:0 18px 50px -12px rgb(0 0 0/.45);max-width:1024px}.ds-search-f{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500}.ds-field{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border:1px solid #e1e6ed;border-radius:16.8px;background:#fff;color:#0e1b2c;font-size:16px;text-align:left;cursor:pointer;outline:none}.ds-field:hover{background:#f1f4f8}.ds-field:focus-visible{border-color:#0b5cad;box-shadow:0 0 0 3px rgb(11 92 173/.5)}.ds-search-go{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;height:48px;padding:0 28px;border:0;border-radius:9999px;background:#0b5cad;color:#fff;font-size:16px;font-weight:600;cursor:pointer;outline:none}.ds-search-go:hover{background:#064584}.ds-search-go:focus-visible{box-shadow:0 0 0 3px rgb(11 92 173/.5)}.ds-search-go:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Room Card",
+      "kind": "card",
+      "refersTo": "room-card-image",
+      "description": "Photo, name, facts, hairline, from-price and a View room label; whole card is one link.",
+      "html": "<article class=\"ds-room\"><div class=\"ds-room-img\"></div><h3><a href=\"#\">Deluxe</a></h3><p class=\"ds-room-d\">Spacious room with upgraded furnishings and amenities.</p><ul class=\"ds-room-f\"><li>1 King Bed</li><li>Sleeps 1-2 guests</li><li>300 sq. ft.</li></ul><p class=\"ds-room-p\"><span class=\"ds-m\">From </span><b>PKR 7,500</b><span class=\"ds-m\"> / night</span><span class=\"ds-view\">View room <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></span></p></article>",
+      "css": ".ds-room{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;color:#0e1b2c;max-width:300px}.ds-room-img{aspect-ratio:4/3;border-radius:21.6px;background:#f1f4f8}.ds-room h3{margin:16px 0 0;font-size:20px;font-weight:700;letter-spacing:-.025em}.ds-room a{color:inherit;text-decoration:none;outline:none}.ds-room a:hover{color:#0b5cad}.ds-room a:focus-visible{outline:2px solid #0b5cad;outline-offset:4px}.ds-room a:active{color:#064584}.ds-room-d{margin:6px 0 0;font-size:14px;line-height:24px;color:#4a5768}.ds-room-f{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 16px;padding:0;list-style:none;font-size:14px}.ds-room-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;padding-top:16px;border-top:1px solid #e1e6ed}.ds-room-p b{font-size:18px}.ds-m{font-size:14px;color:#4a5768}.ds-view{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:#0b5cad}.ds-view svg{transition:transform .15s}.ds-room:hover .ds-view svg{transform:translateX(2px)}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Bordered container for booking steps, rate options, policies and the stay summary.",
+      "html": "<section class=\"ds-panel\"><h3>Cancellation policy</h3><p>Free cancellation up to 24 hours before check-in.</p></section>",
+      "css": ".ds-panel{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;padding:24px;border:1px solid #e1e6ed;border-radius:16.8px;background:#fff;color:#0e1b2c;box-shadow:0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1)}.ds-panel h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.025em}.ds-panel p{margin:8px 0 0;font-size:14px;line-height:24px;color:#4a5768}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Guest details fields.",
+      "html": "<label class=\"ds-in-l\">Full name<input class=\"ds-input\" placeholder=\"As on your ID\"></label>",
+      "css": ".ds-in-l{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:#0e1b2c;max-width:360px}.ds-input{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;height:40px;padding:0 10px;border:1px solid #cbd4df;border-radius:12px;background:#fff;color:#0e1b2c;font-size:16px;outline:none;transition:border-color .15s}.ds-input::placeholder{color:#4a5768}.ds-input:hover{border-color:#a6afbb}.ds-input:focus-visible{border-color:#0b5cad;box-shadow:0 0 0 3px rgb(11 92 173/.5)}.ds-input[aria-invalid=true]{border-color:#b91c1c;box-shadow:0 0 0 3px rgb(185 28 28/.2)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Sticky white header: wordmark, centred nav with blue current underline, Book now pill.",
+      "html": "<header class=\"ds-hdr\"><a class=\"ds-wm\" href=\"#\">The Cove House Karachi</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Rooms</a><a href=\"#\">Facilities</a><a href=\"#\">Contact</a></nav><a class=\"ds-hdr-cta\" href=\"#\">Book now</a></header>",
+      "css": ".ds-hdr{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 32px;background:#fff;border-bottom:1px solid #e1e6ed}.ds-wm{font-size:18px;font-weight:700;letter-spacing:-.025em;color:#0e1b2c;text-decoration:none}.ds-nav{display:flex;gap:4px}.ds-nav a{padding:8px 12px;border-radius:9999px;font-size:14px;font-weight:500;color:#4a5768;text-decoration:none;outline:none}.ds-nav a:hover{color:#0e1b2c}.ds-nav a:focus-visible{box-shadow:0 0 0 2px #0b5cad}.ds-nav a:active{color:#0e1b2c}.ds-nav a[aria-current=page]{color:#0e1b2c;text-decoration:underline;text-decoration-color:#0b5cad;text-decoration-thickness:2px;text-underline-offset:22px}.ds-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:9999px;background:#0b5cad;color:#fff;font-size:14px;font-weight:600;text-decoration:none}.ds-hdr-cta:hover{background:#064584}.ds-hdr-cta:focus-visible{box-shadow:0 0 0 3px rgb(11 92 173/.5)}"
+    },
+    {
+      "name": "Step Indicator",
+      "kind": "custom",
+      "refersTo": "step-marker-current",
+      "description": "Booking progress: numbered pill markers joined by hairlines.",
+      "html": "<ol class=\"ds-steps\"><li><a href=\"#\" class=\"ds-st ds-st-r\"><span>1</span>Stay</a></li><li class=\"ds-sep\"></li><li><span class=\"ds-st ds-st-c\" aria-current=\"step\"><span>2</span>Room</span></li><li class=\"ds-sep\"></li><li><span class=\"ds-st\"><span>3</span>Rate</span></li></ol>",
+      "css": ".ds-steps{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none}.ds-sep{width:24px;height:1px;background:#e1e6ed}.ds-st{display:flex;align-items:center;gap:8px;font-size:14px;color:#4a5768;text-decoration:none;border-radius:6px;outline:none}.ds-st>span{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #e1e6ed;border-radius:9999px;font-size:12px;font-weight:500}.ds-st-r>span{border-color:#0b5cad;color:#0b5cad}.ds-st-r:hover{color:#0e1b2c}.ds-st-r:focus-visible{box-shadow:0 0 0 2px #0b5cad}.ds-st-r:active{color:#0e1b2c}.ds-st-c{color:#0e1b2c;font-weight:500}.ds-st-c>span{background:#0b5cad;border-color:#0b5cad;color:#fff}"
+    },
+    {
+      "name": "Facilities Checklist",
+      "kind": "custom",
+      "refersTo": "subhead",
+      "description": "Grouped facility list with hairline-divided rows; replaces icon-card grids.",
+      "html": "<section class=\"ds-fac\"><h2>In every room</h2><ul><li><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0b5cad\" stroke-width=\"2\"><path d=\"M5 12.55a11 11 0 0 1 14 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01\"/></svg><div><p class=\"ds-fac-t\">Free Wi-Fi</p><p class=\"ds-fac-d\">High-speed internet throughout the hotel.</p></div></li><li><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0b5cad\" stroke-width=\"2\"><path d=\"M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4\"/></svg><div><p class=\"ds-fac-t\">Air conditioning</p><p class=\"ds-fac-d\">Individually controlled in every room.</p></div></li></ul></section>",
+      "css": ".ds-fac{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;color:#0e1b2c;max-width:520px}.ds-fac h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.025em}.ds-fac ul{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid #e1e6ed;border-bottom:1px solid #e1e6ed}.ds-fac li{display:flex;gap:16px;padding:16px 0}.ds-fac li+li{border-top:1px solid #e1e6ed}.ds-fac svg{flex-shrink:0;margin-top:2px}.ds-fac-t{margin:0;font-weight:600}.ds-fac-d{margin:2px 0 0;font-size:14px;line-height:24px;color:#4a5768}"
+    },
+    {
+      "name": "Mobile Step Progress",
+      "kind": "custom",
+      "refersTo": "step-marker-current",
+      "description": "Booking progress below sm: current label, Step n of 5, segmented bar.",
+      "html": "<div class=\"ds-mprog\"><p><b>Room</b><span>Step 2 of 5</span></p><div class=\"ds-seg\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></div></div>",
+      "css": ".ds-mprog{font-family: Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif;max-width:360px;color:#0e1b2c}.ds-mprog p{display:flex;justify-content:space-between;margin:0;font-size:14px}.ds-mprog b{font-weight:600}.ds-mprog span{color:#4a5768}.ds-seg{display:flex;gap:6px;margin-top:8px}.ds-seg i{flex:1;height:4px;border-radius:9999px;background:#e1e6ed}.ds-seg i.on{background:#0b5cad}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Front Desk, Played Straight",
+    "overview": "The site is a modern hotel-chain website with no costume on. A guest arrives on a full-bleed photograph, finds a white search bar resting on its lower edge, picks dates and guests, and presses the one blue button. Everything else (rooms, facilities, welcome, policies, contact) is there to be scanned and compared, the way a well-run front desk answers questions plainly and then hands over the key.\n\nThe world is white paper, blue-tinted ink and one owned colour, Arabian Sea blue. A single grotesk, Schibsted Grotesk, does all the talking: heavy and tightly tracked in headlines, regular and roomy in body copy. Photography carries the mood edge to edge under a navy scrim; the interface itself stays quiet, with pill buttons, softly rounded panels and hairline dividers. The craft bar is citizenM and Moxy: generous photos, tight bold type, nothing decorative that the guest has to read past.\n\nThis world explicitly replaces an earlier cream, serif and brass \"boutique luxury\" look, which the owner rejected as generic. Karachi-themed visual worlds (painted signboards, ajrak, Irani caf\u00e9, boarding pass) were also declined.",
+    "keyCharacteristics": [
+      "Pure white ground, blue-tinted ink, sea-mist gray bands, one owned blue for action only.",
+      "One grotesk (Schibsted Grotesk), bold with negative tracking for headings, regular for body.",
+      "Full-bleed photography under a navy scrim; photos sell the rooms.",
+      "Pill-shaped buttons; softly rounded cards, images and fields.",
+      "Flat surfaces with hairline borders; one deep shadow, reserved for the hero search bar.",
+      "No ornament, no small tracked capitals, no serif."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Arabian Sea marks what the guest can do next, where they are, and what they selected, and nothing else. If a blue element on screen is neither interactive nor a state marker, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Daylight Rule",
+        "body": "Light surfaces are white or Sea Mist only. No cream, beige, warm off-white or tinted paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence-Case Rule",
+        "body": "Labels, nav, buttons and section titles are sentence case at normal tracking. No small tracked capitals, no eyebrows above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Proportional Price Rule",
+        "body": "Prices use Schibsted's default proportional figures; its tabular comma is too wide. Reserve `tabular-nums` for counters that change in place (such as the occupancy stepper).",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "The deep shadow belongs to the hero search bar. Other surfaces separate with borders and tone, not with lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** reserve Arabian Sea (#0b5cad) for buttons, links, focus, selection and booking progress.",
+      "**Do** set every heading in Schibsted Grotesk 700 with -0.025em tracking and balanced wrapping.",
+      "**Do** lead with photography: full-bleed under the navy scrim in the hero, 4:3 with 21.6px corners in cards.",
+      "**Do** make every button a pill at 48, 44 or 40px tall (36px only for icon steppers).",
+      "**Do** separate surfaces with 1px Hairline (#e1e6ed) borders and Sea Mist (#f1f4f8) bands.",
+      "**Do** show prices as bold proportional PKR figures with \"From\" and \"/ night\" in Slate Text.",
+      "**Do** keep the hero search bar as the first-viewport primary action."
+    ],
+    "donts": [
+      "**Don't** use cream, beige, brass, gold or any warm tinted paper; the ground is white.",
+      "**Don't** introduce a serif or a second display family.",
+      "**Don't** use small uppercase tracked labels or eyebrows above headings.",
+      "**Don't** use Arabian Sea as decoration, a section background or a non-interactive highlight.",
+      "**Don't** give anything but the hero search bar a deep shadow.",
+      "**Don't** add ornament or icon-card grids; Lucide line icons only, in lists and fact rows.",
+      "**Don't** ship buttons at the base component's library-default heights (24 to 36px) on public surfaces."
+    ]
+  }
+}
