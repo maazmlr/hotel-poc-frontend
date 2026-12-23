@@ -318,9 +318,9 @@ function FailureAlert({ failure, link }: { failure: Failure; link: (step: Step) 
         <AlertDescription>
           <p>
             The booking service did not answer in time. Your booking may or may
-            not have been created, so please do not submit again. Check your
-            email for a confirmation, look it up by reference, or contact our
-            reservations team.
+            not have been created, so please do not submit again. Contact our
+            reservations team to check. If you already have a booking reference,
+            you can look it up instead.
           </p>
           <p className="mt-2">
             <Link href="/book/confirmation" className="font-medium underline">

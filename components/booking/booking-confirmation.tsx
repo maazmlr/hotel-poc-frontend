@@ -11,19 +11,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { lookupBooking } from "@/lib/booking/client";
+import { STATUS_LABEL } from "@/lib/booking/status";
 import { hydrateBookingStore, useBookingStore } from "@/lib/booking/store";
 import { formatDate, formatPkr, plural } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { BookingApiResult, ConfirmedBooking } from "@/types/booking";
-
-const STATUS_LABEL: Record<string, string> = {
-  confirmed: "Confirmed",
-  pending: "Pending",
-  cancelled: "Cancelled",
-  checked_in: "Checked in",
-  checked_out: "Checked out",
-  expired: "Expired",
-};
 
 function Details({ booking }: { booking: ConfirmedBooking }) {
   const rows: [string, React.ReactNode][] = [

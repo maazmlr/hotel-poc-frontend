@@ -101,6 +101,7 @@ export async function djangoPost(
   path: string,
   payload: unknown,
   clientIp?: string,
+  timeoutMs = 8000,
 ): Promise<DjangoReply> {
   let res: Response;
   try {
@@ -114,7 +115,7 @@ export async function djangoPost(
       },
       body: JSON.stringify(payload),
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
     if (error instanceof DjangoError) throw error;
