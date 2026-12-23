@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { site } from "@/content/site";
 
 const brandSans = Schibsted_Grotesk({
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <ChatWidget />
         </Providers>
       </body>
     </html>

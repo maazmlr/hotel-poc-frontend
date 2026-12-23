@@ -1,9 +1,10 @@
 "use client";
 
 import { create } from "zustand";
-import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 import { emptyGuest } from "@/lib/booking/schemas";
+import { getStorage } from "@/lib/session-storage";
 import type { ConfirmedRef, GuestDetails } from "@/types/booking";
 
 interface BookingStore {
@@ -26,23 +27,6 @@ interface BookingStore {
   setRedirecting: (value: boolean) => void;
   /** Clear guest details, the last booking record and any unknown-outcome lock. */
   clearAll: () => void;
-}
-
-/** sessionStorage when usable, otherwise an in-memory fallback. */
-function getStorage(): StateStorage {
-  try {
-    const probe = "__cove_probe__";
-    window.sessionStorage.setItem(probe, probe);
-    window.sessionStorage.removeItem(probe);
-    return window.sessionStorage;
-  } catch {
-    const memory = new Map<string, string>();
-    return {
-      getItem: (key) => memory.get(key) ?? null,
-      setItem: (key, value) => void memory.set(key, value),
-      removeItem: (key) => void memory.delete(key),
-    };
-  }
 }
 
 /**

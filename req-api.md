@@ -234,6 +234,8 @@ Known limitation: amounts are formatted as whole rupees (PKR has no minor unit i
 
 Notes: No payment is taken (none exists in the backend); the confirmation copy says so.
 
+The backend sends no confirmation email (confirmed by the user on 2026-12-23), so the on-screen booking reference is the guest's only record. Frontend copy must not say or imply that an email is sent.
+
 ---
 
 ## API-007: Booking lookup by reference
@@ -334,6 +336,204 @@ Notes: Suggested direction (TO BE CONFIRMED by the backend owner): restrict list
 
 ---
 
+## API-010: Site content
+
+Status: READY_FOR_INTEGRATION. The contract comes from the backend doc (`hotels-docs-rag/docs/frontend-api-requirements.md`, API-010) and was checked against the backend source (`content/serializers.py`, `content/views.py`, `content/urls.py`, `content/models.py`) on 2026-12-23. The frontend has not called this endpoint live.
+
+Feature: Hotel details, contact, page text, facilities, policies, FAQs and photos.
+Purpose: Replace the static content in `content/site.ts` and the hardcoded page text. Content is editable in Django admin.
+
+Method: GET
+
+Endpoint: `/api/content/` (Django, per the backend doc).
+
+Authentication: None (`AllowAny`).
+
+Path parameters:
+- None.
+
+Query parameters:
+- None. The response is not paginated.
+
+Request body: None.
+
+Expected response (200, from `SiteContentSerializer` in the backend source):
+```
+{
+  hotel: {name, short_name, tagline, type, category, location, address,
+          short_description, long_description: string[], languages: string[], target_guests: string[],
+          phone, email, website, reception_hours, enquiry_hours, instagram, facebook,
+          sample_notice, policies_notice, total_rooms: number} | null,
+  pages: {[slug]: {slug, title, description, body: string[], notice}},
+  facilities: [{title, description, icon, group}],
+  policies: [{title, items: string[]}],
+  faqs: [{question, answer}],
+  photos: [{placement: "hero"|"about"|"facilities"|"gallery", image: string, alt, caption}]
+}
+```
+
+Code behaviour that differs from or extends the backend doc:
+- `faqs` is in the code response but is missing from the doc's response shape. The frontend should expect it.
+- `hotel` is `null` when there is no HotelInfo row. It never includes `id`.
+- `hotel.total_rooms` is the count of physical `Room` rows, not room types.
+- `long_description` is split on blank lines. `languages`, `target_guests` and `policies[].items` are split one item per line. `pages[].body` is split on blank lines.
+- `pages` is an object keyed by slug. The backend doc lists `home`, `about`, `rooms`, `facilities`, `gallery` and `contact`. The code does not enforce that list, so which page rows exist is TO BE CONFIRMED.
+- Ordering: `facilities`, `policies` and `faqs` are ordered by `order`, then id. `photos` are ordered by placement name alphabetically (`about`, `facilities`, `gallery`, `hero`), then `order`, then id. The doc's "lists are already in display order" holds within each group, not across all photos.
+- `photos[].image` is an absolute URL, built from the request.
+
+Validation: None (read-only).
+
+Error handling: The backend defines no error body for this endpoint. Non-2xx responses, network failures, timeouts and non-JSON bodies are treated as "unavailable" by the frontend once integrated. Fallback copy is needed.
+
+Frontend usage: Not integrated; `content/site.ts` is still the static source. `tel:` links and navigation stay in the frontend. Image URLs point at Django, so the Django host must be allowed for `next/image` before integration. `next.config.ts` was not checked against this yet.
+
+Backend verification:
+- Source checked on 2026-12-23 (files listed in the Status line). The shape matches the backend doc except for the `faqs` key above.
+- The backend doc says `content/tests.py` covers the endpoint and that a response and an image URL were checked with curl. These are backend-reported. They were not re-run for this entry.
+
+Notes:
+- Address, phone, email, website, hours, policies and photos are placeholder or sample values. `sample_notice` and `policies_notice` carry the notice text.
+- Media files are served by Django only when `DEBUG` is on (`config/urls.py`). Production needs a media server, or image URLs will fail.
+- API-011 reads `HotelInfo` (phone, email, location) for its system prompt, so changes here also change chat answers.
+
+---
+
+## API-011: Chatbot
+
+Status: INTEGRATED (verified against live Django and Gemini, 2026-12-23). The contract comes from the backend doc (`hotels-docs-rag/docs/frontend-api-requirements.md`, API-011) and was checked against the backend source (`llms/urls.py`, `llms/views.py`, `llms/serializers.py`, `llms/chat.py`, `llms/tools.py`, `llms/gemini.py`, `llms/models.py`, `bookings/serializers.py`, `config/settings.py`) on 2026-12-23. The backend doc reports a live run against Gemini on the same date; the frontend has not called this endpoint live.
+
+Feature: Chat widget on the site.
+Purpose: Let guests ask about the hotel, check availability and rates, and book, look up or cancel a booking in conversation. Django owns the conversation, the hotel knowledge and all prices; the frontend only shows messages.
+
+Method: POST for sending a message (`/api/chat/`). GET for restoring a conversation (`/api/chat/{session_id}/`, see below).
+
+Endpoint:
+- `POST /api/chat/`
+- `GET /api/chat/{session_id}/`
+
+Authentication: None (`AllowAny`). The session id is the only secret (see Notes).
+- POST is throttled by `ScopedRateThrottle` with scope `chat`: 20 requests/minute per client IP.
+- GET is not throttled. `ChatHistoryView` sets no throttle class and the settings define no default throttle classes.
+
+Path parameters:
+- POST: none.
+- GET: `session_id`, a UUID. A value that is not a UUID does not match the route (see Error handling).
+
+Query parameters:
+- None.
+
+Request body (POST, JSON):
+- `message`: string, required, 1 to 1000 characters after DRF trims surrounding whitespace. Whitespace-only input is rejected.
+- `session_id`: UUID string, optional. Omit the key to start a new conversation. `null` is rejected with 400. A valid UUID that the server does not know starts a new conversation with a new id, which is returned in the response.
+- Other fields are ignored by the backend. The frontend should still send only these two fields.
+
+Example: `{"message": "Do you have a double room for 2 adults on 10 Jan?", "session_id": "<uuid>"}`
+
+Expected response (POST, 200): `{session_id: uuid, reply: string, booking: Booking | null}`
+
+- `booking` uses the same serializer as the API-006 201 response (`PublicBookingSerializer`). Fields: `booking_reference, status, guest: {full_name, email, phone}, room_type, room_type_name, rate_plan, rate_plan_name, check_in, check_out, adults, children, rooms_count, nightly_rate, total_nights, total_price, currency, cancellation_type, cancellation_terms, special_requests`. The guest `id` is removed. `currency` is the configured currency (PKR).
+- `booking` is set only when a tool in that turn touched a booking: `confirm_booking` (status `confirmed`), `lookup_booking` (current status) or `confirm_cancellation` (status `cancelled`). If several ran in one turn, the last one wins.
+- `booking` is `null` for every other message, including the summary shown before a booking or cancellation is confirmed.
+- `status` alone does not say which action ran. A lookup of a booking that is already cancelled also returns `cancelled`.
+
+Expected response (GET, 200): `{session_id, messages: [{role: "user" | "model", text, created_at}]}`, ordered by `created_at` then id. Only the guest's text and the model's final replies are stored. Tool calls, tool results and `booking` objects are not returned. `created_at` is an ISO 8601 datetime.
+
+Session handling:
+- Store `session_id` and send it with every message (the frontend uses sessionStorage, see Frontend usage). A missing or unknown id starts a new conversation.
+- A session is created before the reply is generated. If that first request fails, the session row is deleted. Keep the same id for retries once a reply has been received.
+- Messages are stored only after a reply is returned. A failed request stores nothing.
+- The model sees the last 10 stored messages (guest and model text together, so about 5 exchanges) plus up to 4 knowledge passages for the current message.
+- A pending booking or cancellation is stored on the session. It expires 15 minutes after it was prepared. It can be confirmed only in a message after the one that showed the summary.
+
+Validation:
+- `message`: required, 1 to 1000 characters after trimming.
+- `session_id`: optional UUID, not `null`.
+- Validation errors use DRF's `{field: [messages]}` shape.
+
+Error handling (POST):
+- 400 `{field: [messages]}`: `message` missing, blank or over 1000 characters; `session_id` not a UUID or `null`.
+- 429: throttled (20/min per client IP). The body is DRF's default throttle response and a `Retry-After` header. The body shape is not part of the backend contract, so it is TO BE CONFIRMED.
+- 503 `{"detail": "The assistant is busy right now. Please try again in a minute."}`: Gemini returned 429, 503 or 504 for every model tried, or a Gemini call timed out (20 s per call). Show `detail` and let the guest retry.
+- 503 `{"detail": "The assistant is unavailable right now. Please try again later."}`: `GEMINI_API_KEY` is not set.
+- 502 `{"detail": "The assistant is unavailable right now. Please try again later."}`: any other Gemini API error. Show `detail`.
+- Other statuses (for example 500 from an uncaught server error) are not in the contract. Treat them as a generic failure.
+
+Error handling (GET):
+- 404 `{"detail": "Not found."}`: unknown session id (DRF's default for `get_object_or_404`).
+- A path that is not a UUID does not match the route. Django's default 404 response is returned, which is probably not JSON. TO BE CONFIRMED.
+
+Reply format: Plain text with line breaks and simple `- ` lists; render newlines. The model may occasionally use `**bold**`; use a minimal markdown renderer or strip it. No headings or HTML. The backend prompt asks for plain text, and the code does not post-process replies.
+
+Booking flow as the guest sees it:
+1. The guest gives dates and adults. The bot shows options and prices (from Django, in PKR).
+2. The guest picks a room type and rate plan, and gives a full name and email (phone optional).
+3. The bot shows a summary and asks to confirm. It books only after the guest says yes in a later message. The pending summary expires after 15 minutes.
+4. The reply gives the booking reference, and `booking` is set. A booking card can be shown from it. The reference is `booking.booking_reference`. Payment is at the hotel.
+5. Lookup needs the reference and the booking email. Cancellation needs the same, and asks for confirmation first. The outcome (free, one-night charge or no refund) comes from `bookings/cancellation.py`.
+
+Latency:
+- The backend doc says replies typically take 3 to 15 s, because the model may call several tools. This figure is the backend's report, not something the code enforces.
+- Code limits: each Gemini call has a 20 s timeout (`REQUEST_TIMEOUT_MS`). A message may use up to 5 model rounds (`MAX_ROUNDS`). When a model is busy or times out, up to 3 models are tried in the first round.
+- The frontend needs a timeout of at least 60 s and a typing indicator. The worst case in the code is about 160 s (20 s embedding, 3 models x 20 s in the first round, then 4 rounds x 20 s).
+- Do not retry automatically. A retry can repeat a booking step.
+
+Frontend usage (built 2026-12-23):
+- UI: `components/chat/` (widget mounted in `app/layout.tsx`, on every page). State: `lib/chat/store.ts`. Reply formatting: `lib/chat/format.ts`. Types: `types/chat.ts`.
+- The browser calls only our route handlers: `POST /api/chat` (`app/api/chat/route.ts`) with `{message, session_id?}`, and `POST /api/chat/history` (`app/api/chat/history/route.ts`) with `{session_id}`. POST keeps the id out of URLs and request logs. `lib/api/chat.ts` (server-only) calls Django. Only `message` and `session_id` are forwarded; `session_id` is omitted, never `null`.
+- Route limits per visitor IP: 8 sends/minute, 20 history reads/minute, 10 KB body cap. `Cache-Control: no-store`.
+- Timeouts: Django send 90 s, route `maxDuration` 100 s, browser 105 s (the hosting proxy must allow at least 100 s). History: Django 8 s, browser 15 s.
+- A malformed `booking` object is dropped and the reply is still shown.
+- Storage: sessionStorage key `cove-house-chat-v1` holds `sessionId`, a count of exchanges known to be stored, any in-flight or unconfirmed message text, and the unconfirmed texts the guest chose to move on from. Messages and booking cards are never stored. Closing the tab ends access to the chat.
+- A message is never resent automatically. History is read on first opening the panel, and on "Check for a reply". A reply counts as recovered only if the last user message in history matches the unconfirmed one and the history holds more user messages than the known count plus any identical abandoned texts; absence proves nothing.
+
+Frontend error mapping (`POST /api/chat`). "Session" means a `session_id` was sent: only then can a turn have confirmed a booking or cancellation, so a lost response is treated as possibly processed.
+
+| Django result | No session | Session | Route status |
+|---|---|---|---|
+| Valid 200 | reply | reply | 200 |
+| 400 and other 4xx | `invalid` | `invalid` | 400 |
+| 429 | `rate_limited` | `rate_limited` | 429 |
+| 502/503 with string `detail` | `assistant_error` | `assistant_error`, `maybeProcessed` (guest warned) | 503 |
+| 500, other 5xx, 502/503 without `detail` | `unavailable` | `unknown_outcome` | 503 / 504 |
+| Timeout, dropped connection, unreadable 200 | `unavailable` | `unknown_outcome` | 503 / 504 |
+| `DJANGO_API_URL` not set | `unavailable` | `unavailable` | 503 |
+
+On `unknown_outcome` the composer is locked until the reply is recovered, or the guest chooses "Keep chatting", offered only after history has been read successfully (or when no session is left to check). A failed check says so and leaves the lock. History 404 is shown as "no longer available"; other history failures offer retry or a new chat (confirmed first if an outcome is still unknown, with the warning and contact lines kept visible).
+
+Tested live (2026-12-23) against real Django and Gemini through the Next.js dev server:
+- Hotel question, room rates, availability, booking, and cancellation, through `POST /api/chat`. Prices matched API-004. Replies took 4 to 17 s.
+- Booking lookup with its card, and restore after a reload, through the widget in a headless browser. The session id did not appear in browser URLs or the console.
+- Error and lost-reply states were not triggered live; they are covered by the mock tests below.
+
+Tested (2026-12-23) against `scripts/mock-chat-django.mjs` with a production build:
+- HTTP: validation and body cap, two-field forwarding, send and history limits, each error trigger with and without a session, unconfigured backend, the 90 s timeout.
+- Headless Brave: send, double submit, booking cards, formatting and Urdu direction, errors, reply recovery, reload, New chat, keyboard and Escape handling, 360 px layout.
+- Not tested: a real phone keyboard, a screen reader.
+
+Backend requests (proposed changes, not implemented):
+1. Most valuable: if Gemini fails after `ctx.booking` is set, return 200 with the booking and a fallback reply instead of 502/503.
+2. Lock the pending action while confirming, so two concurrent "yes" messages cannot confirm twice.
+3. Accept the history session id in a header or request body; `GET /api/chat/{id}/` writes the secret to Django's access log.
+4. State (and enforce) a maximum response time.
+
+Backend verification:
+- Checked against the source on 2026-12-23: `llms/urls.py`, `llms/views.py`, `llms/serializers.py`, `llms/chat.py`, `llms/tools.py`, `llms/gemini.py`, `llms/models.py`, `bookings/serializers.py` and `config/settings.py`.
+- Request limits, response fields, the `booking` rule, the pending-confirmation gate, the 10-message context, the 15-minute expiry and the status codes match the backend doc.
+- The backend doc reports a live run against Gemini on 2026-12-23. The frontend's own live run is described above.
+
+Notes:
+- Timeout: Django calls default to 8 s (`lib/api/django.ts`); the chat send passes 90 s. The backend worst case is longer, so the backend owner should confirm the maximum time to expect (TO BE CONFIRMED).
+- A timeout while confirming a booking or a cancellation has an unknown outcome. The backend may already have created or cancelled the booking. Never resend automatically. Show a "could not confirm" state, ask the guest not to repeat the action, and point them to lookup (which needs the reference and email) and to the hotel contact.
+- GET history cannot settle that outcome. Messages are written only after a reply completes. If Gemini fails after `confirm_booking` ran, the booking exists but the request returns 503 and nothing is stored. The backend does not roll back tool effects.
+- Throttling: the 20/min limit is keyed by client IP. All traffic arrives from the Next.js server, so the limit applies to the **whole site** (see API-008). Revisit before real traffic.
+- `session_id` is the only secret. Keep it out of page URLs (no `?session=` in the address bar), out of logs and out of analytics. Anyone with the id can read the conversation through GET, and the history can include the guest's name and email. The browser never calls Django directly (see API-008).
+- Chat history retention: TO BE CONFIRMED. Chat sessions and messages persist in Django. No expiry or deletion job was found in `llms/`.
+- Gemini quota: the free tier is shared by the whole site. Paid quota is TO BE CONFIRMED.
+- The bot always answers in English (changed 2026-12-23) and declines unrelated topics. The hotel content it relies on (address, phone, policies) is placeholder data, see API-010.
+- The booking reference is a UUID today. See Pending Backend Decisions.
+
+---
+
 ## Integration Summary
 
 | API ID | Feature | Status |
@@ -347,6 +547,8 @@ Notes: Suggested direction (TO BE CONFIRMED by the backend owner): restrict list
 | API-007 | Booking lookup by reference | INTEGRATED (verified) |
 | API-008 | CORS and server-to-server access (shared throttle) | PENDING (BLOCKED on backend for throttle keying) |
 | API-009 | Unauthenticated guest and booking CRUD | Fixed by backend (no frontend work) |
+| API-010 | Site content | READY_FOR_INTEGRATION |
+| API-011 | Chatbot | INTEGRATED (verified) |
 
 ## Pending Backend Decisions
 
@@ -358,3 +560,5 @@ Notes: Suggested direction (TO BE CONFIRMED by the backend owner): restrict list
 - Cancellation text: Django now returns `cancellation_terms` per rate plan (sample wording, shown by the frontend). Payment and other policy text: OPEN (static frontend content).
 - Static copy vs Django amenities: OPEN. Frontend facilities and page text say every room has a private bathroom, air conditioning and Wi-Fi (from the hotel's content), while Django `amenities` is per room type and could differ (e.g. no AC listed for a type). Decide which is authoritative so the static claims cannot contradict the room pages.
 - Taxes and fees: OPEN. Whether prices include them and how they are itemised.
+- Chat history retention (API-011): OPEN, TO BE CONFIRMED. Chat sessions and messages persist with no expiry or deletion in the backend code. Decide how long to keep them and whether guests can ask for deletion.
+- Gemini quota for the chat assistant (API-011): OPEN, TO BE CONFIRMED. The free-tier quota is shared by the whole site and causes "busy" replies (503). Decide whether to move to paid quota.
